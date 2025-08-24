@@ -1,0 +1,10 @@
+server:
+  port: ${PORT_TRAZABILIDAD}
+
+spring:
+  data:
+    mongodb:
+      uri: ${URL_MONGO_DB_TRAZABILIDAD}
+
+security:
+  internal-token: ${INTERNAL_TOKEN_TRAZABILIDAD}
