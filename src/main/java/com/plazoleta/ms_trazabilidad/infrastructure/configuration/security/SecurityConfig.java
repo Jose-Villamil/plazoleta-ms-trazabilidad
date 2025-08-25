@@ -28,10 +28,17 @@ public class SecurityConfig {
                         .access((authentication, context) -> {
                             HttpServletRequest req = context.getRequest();
                             String hdr = req.getHeader("X-Internal-Token");
+                            boolean internalOk = hdr != null && hdr.equals(internalToken);
+                            boolean jwtOk = authentication != null && authentication.get().isAuthenticated();
+                            return new AuthorizationDecision(internalOk || jwtOk);
+                        })
+                        .requestMatchers(HttpMethod.GET, "/api/v1/traces/**")
+                        .access((authentication, context) -> {
+                            HttpServletRequest req = context.getRequest();
+                            String hdr = req.getHeader("X-Internal-Token");
                             boolean ok = hdr != null && hdr.equals(internalToken);
                             return new AuthorizationDecision(ok);
                         })
-                        .requestMatchers(HttpMethod.GET, "/api/v1/traces/**").permitAll()
                         .anyRequest().denyAll()
                 )
                 .build();
